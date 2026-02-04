@@ -50,6 +50,8 @@ playground.xcworkspace
 # Profiling
 *.gcda
 *.gcno
+*.profraw
+*.profdata
 
 # App packaging
 *.ipa
