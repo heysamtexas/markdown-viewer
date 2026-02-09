@@ -8,6 +8,7 @@ struct DocumentView: View {
 
     @State private var html: String = ""
     @State private var isLoading = true
+    @AppStorage("zoomLevel") private var zoomLevel: Double = 1.0
 
     private let converter = MarkdownConverter()
 
@@ -17,10 +18,11 @@ struct DocumentView: View {
                 ProgressView("Rendering...")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                DocumentWebView(html: html, baseURL: fileURL?.deletingLastPathComponent())
+                DocumentWebView(html: html, baseURL: fileURL?.deletingLastPathComponent(), zoomLevel: zoomLevel)
             }
         }
         .frame(minWidth: 500, minHeight: 400)
+        .focusedSceneValue(\.zoomLevel, $zoomLevel)
         .task(id: document.text) {
             await renderMarkdown()
         }
@@ -39,6 +41,7 @@ struct DocumentView: View {
 struct DocumentWebView: NSViewRepresentable {
     let html: String
     let baseURL: URL?
+    let zoomLevel: Double
 
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
@@ -46,11 +49,17 @@ struct DocumentWebView: NSViewRepresentable {
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
+        webView.allowsMagnification = true
+        webView.pageZoom = CGFloat(zoomLevel)
         return webView
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
-        webView.loadHTMLString(html, baseURL: baseURL)
+        if context.coordinator.lastHTML != html {
+            context.coordinator.lastHTML = html
+            webView.loadHTMLString(html, baseURL: baseURL)
+        }
+        webView.pageZoom = CGFloat(zoomLevel)
     }
 
     func makeCoordinator() -> Coordinator {
@@ -59,6 +68,7 @@ struct DocumentWebView: NSViewRepresentable {
 
     class Coordinator: NSObject, WKNavigationDelegate {
         private let allowedSchemes: Set<String> = ["http", "https", "mailto"]
+        var lastHTML: String?
 
         func webView(
             _ webView: WKWebView,

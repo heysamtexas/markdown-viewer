@@ -5,24 +5,12 @@ Native macOS markdown viewer using SwiftUI's DocumentGroup architecture.
 ## Build & Test
 
 ```bash
-# Build
-xcodebuild -scheme MarkdownViewer -configuration Release -destination 'platform=macOS' build
-
-# Run tests with coverage
-xcodebuild test -scheme MarkdownViewer -destination 'platform=macOS' -enableCodeCoverage YES
-
-# View coverage report (after test run)
-xcrun xccov view --report ~/Library/Developer/Xcode/DerivedData/MarkdownViewer-*/Logs/Test/*.xcresult
-```
-
-## Install to /Applications
-
-```bash
-# Build, sign ad-hoc, and install
-xcodebuild -scheme MarkdownViewer -configuration Release -destination 'platform=macOS' build
-codesign --force --deep --sign - ~/Library/Developer/Xcode/DerivedData/MarkdownViewer-*/Build/Products/Release/MarkdownViewer.app
-cp -R ~/Library/Developer/Xcode/DerivedData/MarkdownViewer-*/Build/Products/Release/MarkdownViewer.app /Applications/
-xattr -dr com.apple.quarantine /Applications/MarkdownViewer.app
+make build     # Build Release binary
+make test      # Run tests with coverage
+make install   # Build, sign ad-hoc, install to /Applications
+make clean     # Remove build artifacts
+make quicklook # Enable Quick Look extension
+make uninstall # Remove from /Applications
 ```
 
 ## Project Structure
@@ -57,9 +45,7 @@ IMPORTANT: Maintain these security measures:
 The Quick Look extension requires manual enablement after installation:
 
 ```bash
-# Enable the extension
-pluginkit -e use -i com.example.MarkdownViewer.QuickLook
-qlmanage -r
+make quicklook
 ```
 
 If Quick Look shows raw text, the extension is not enabled. Check System Settings > Privacy & Security > Extensions > Quick Look.

@@ -14,6 +14,7 @@
 		A1000007243A0001 /* MarkdownConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000017243A0001 /* MarkdownConverter.swift */; };
 		A1000008243A0001 /* HTMLTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000018243A0001 /* HTMLTemplate.swift */; };
 		A1000009243A0001 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B243A0001 /* Logger.swift */; };
+		A100000A243A0001 /* ZoomFocusedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001C243A0001 /* ZoomFocusedValue.swift */; };
 		A100000B243A0001 /* mermaid.min.js in Resources */ = {isa = PBXBuildFile; fileRef = A100001D243A0001 /* mermaid.min.js */; };
 		A1000070243A0001 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000071243A0001 /* PreviewViewController.swift */; };
 		A1000072243A0001 /* MarkdownQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1000073243A0001 /* MarkdownQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -65,6 +66,7 @@
 		A1000019243A0001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A100001A243A0001 /* MarkdownViewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarkdownViewer.entitlements; sourceTree = "<group>"; };
 		A100001B243A0001 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		A100001C243A0001 /* ZoomFocusedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomFocusedValue.swift; sourceTree = "<group>"; };
 		A100001D243A0001 /* mermaid.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = mermaid.min.js; sourceTree = "<group>"; };
 		A1000071243A0001 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		A1000073243A0001 /* MarkdownQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MarkdownQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -152,6 +154,7 @@
 			children = (
 				A1000011243A0001 /* MarkdownViewerApp.swift */,
 				A1000012243A0001 /* MarkdownDocument.swift */,
+				A100001C243A0001 /* ZoomFocusedValue.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -331,6 +334,7 @@
 				A1000007243A0001 /* MarkdownConverter.swift in Sources */,
 				A1000008243A0001 /* HTMLTemplate.swift in Sources */,
 				A1000009243A0001 /* Logger.swift in Sources */,
+				A100000A243A0001 /* ZoomFocusedValue.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
