@@ -184,6 +184,49 @@ enum HTMLTemplate {
                     border: none;
                     padding: 0;
                 }
+
+                /* Print styles */
+                @media print {
+                    :root {
+                        --text-color: #24292f !important;
+                        --bg-color: #ffffff !important;
+                        --code-bg: #f6f8fa !important;
+                        --border-color: #d0d7de !important;
+                        --link-color: #0969da !important;
+                        --blockquote-color: #57606a !important;
+                    }
+
+                    body {
+                        max-width: none !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        font-size: 12pt !important;
+                        background: white !important;
+                        color: #24292f !important;
+                    }
+
+                    h1, h2, h3, h4, h5, h6 {
+                        page-break-after: avoid;
+                    }
+
+                    h1 + *, h2 + *, h3 + *, h4 + *, h5 + *, h6 + * {
+                        break-before: avoid;
+                    }
+
+                    pre, blockquote, table, .mermaid, img {
+                        page-break-inside: avoid;
+                    }
+
+                    pre {
+                        white-space: pre-wrap !important;
+                        word-wrap: break-word !important;
+                    }
+
+                    .mermaid svg {
+                        max-width: 100% !important;
+                        height: auto !important;
+                    }
+                }
             </style>
             <script>\(mermaidScript)</script>
             <script>
@@ -209,6 +252,7 @@ enum HTMLTemplate {
                         // Create mermaid container
                         const container = document.createElement('div');
                         container.className = 'mermaid';
+                        container.setAttribute('data-mermaid-source', content);
 
                         try {
                             const { svg } = await mermaid.render(`mermaid-${i}`, content);

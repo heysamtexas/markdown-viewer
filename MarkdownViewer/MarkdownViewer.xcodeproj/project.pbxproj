@@ -16,6 +16,9 @@
 		A1000009243A0001 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B243A0001 /* Logger.swift */; };
 		A100000A243A0001 /* ZoomFocusedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001C243A0001 /* ZoomFocusedValue.swift */; };
 		A100000B243A0001 /* mermaid.min.js in Resources */ = {isa = PBXBuildFile; fileRef = A100001D243A0001 /* mermaid.min.js */; };
+		A100000C243A0001 /* ExportFocusedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001E243A0001 /* ExportFocusedValue.swift */; };
+		A100000D243A0001 /* PDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F243A0001 /* PDFExporter.swift */; };
+		A10000TB243A0001 /* PDFExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000FB243A0001 /* PDFExporterTests.swift */; };
 		A1000070243A0001 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000071243A0001 /* PreviewViewController.swift */; };
 		A1000072243A0001 /* MarkdownQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1000073243A0001 /* MarkdownQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A10000T2243A0001 /* MarkdownConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000F2243A0001 /* MarkdownConverterTests.swift */; };
@@ -68,6 +71,8 @@
 		A100001B243A0001 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		A100001C243A0001 /* ZoomFocusedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomFocusedValue.swift; sourceTree = "<group>"; };
 		A100001D243A0001 /* mermaid.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = mermaid.min.js; sourceTree = "<group>"; };
+		A100001E243A0001 /* ExportFocusedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportFocusedValue.swift; sourceTree = "<group>"; };
+		A100001F243A0001 /* PDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExporter.swift; sourceTree = "<group>"; };
 		A1000071243A0001 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		A1000073243A0001 /* MarkdownQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MarkdownQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000076243A0001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -77,6 +82,7 @@
 		A10000F3243A0001 /* URLSchemeValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSchemeValidationTests.swift; sourceTree = "<group>"; };
 		A10000F4243A0001 /* HTMLTemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLTemplateTests.swift; sourceTree = "<group>"; };
 		A10000FA243A0001 /* MarkdownDocumentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownDocumentTests.swift; sourceTree = "<group>"; };
+		A10000FB243A0001 /* PDFExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExporterTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -155,6 +161,7 @@
 				A1000011243A0001 /* MarkdownViewerApp.swift */,
 				A1000012243A0001 /* MarkdownDocument.swift */,
 				A100001C243A0001 /* ZoomFocusedValue.swift */,
+				A100001E243A0001 /* ExportFocusedValue.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -181,6 +188,7 @@
 			children = (
 				A1000018243A0001 /* HTMLTemplate.swift */,
 				A100001B243A0001 /* Logger.swift */,
+				A100001F243A0001 /* PDFExporter.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -210,6 +218,7 @@
 				A10000F3243A0001 /* URLSchemeValidationTests.swift */,
 				A10000F4243A0001 /* HTMLTemplateTests.swift */,
 				A10000FA243A0001 /* MarkdownDocumentTests.swift */,
+				A10000FB243A0001 /* PDFExporterTests.swift */,
 			);
 			path = MarkdownViewerTests;
 			sourceTree = "<group>";
@@ -335,6 +344,8 @@
 				A1000008243A0001 /* HTMLTemplate.swift in Sources */,
 				A1000009243A0001 /* Logger.swift in Sources */,
 				A100000A243A0001 /* ZoomFocusedValue.swift in Sources */,
+				A100000C243A0001 /* ExportFocusedValue.swift in Sources */,
+				A100000D243A0001 /* PDFExporter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -354,6 +365,7 @@
 				A10000T3243A0001 /* URLSchemeValidationTests.swift in Sources */,
 				A10000T4243A0001 /* HTMLTemplateTests.swift in Sources */,
 				A10000TA243A0001 /* MarkdownDocumentTests.swift in Sources */,
+				A10000TB243A0001 /* PDFExporterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -2,6 +2,11 @@ import SwiftUI
 import WebKit
 import OSLog
 
+@MainActor
+class WebViewStore: ObservableObject {
+    var webView: WKWebView?
+}
+
 struct DocumentView: View {
     @Binding var document: MarkdownDocument
     let fileURL: URL?
@@ -9,8 +14,13 @@ struct DocumentView: View {
     @State private var html: String = ""
     @State private var isLoading = true
     @AppStorage("zoomLevel") private var zoomLevel: Double = 1.0
+    @StateObject private var webViewStore = WebViewStore()
 
     private let converter = MarkdownConverter()
+
+    private var documentTitle: String {
+        fileURL?.lastPathComponent ?? "Untitled"
+    }
 
     var body: some View {
         Group {
@@ -18,11 +28,19 @@ struct DocumentView: View {
                 ProgressView("Rendering...")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                DocumentWebView(html: html, baseURL: fileURL?.deletingLastPathComponent(), zoomLevel: zoomLevel)
+                DocumentWebView(html: html, baseURL: fileURL?.deletingLastPathComponent(), zoomLevel: zoomLevel, webViewStore: webViewStore)
             }
         }
         .frame(minWidth: 500, minHeight: 400)
         .focusedSceneValue(\.zoomLevel, $zoomLevel)
+        .focusedSceneValue(\.printAction) {
+            guard let webView = webViewStore.webView else { return }
+            PDFExporter.printDocument(from: webView, title: documentTitle)
+        }
+        .focusedSceneValue(\.exportPDFAction) {
+            guard let webView = webViewStore.webView else { return }
+            PDFExporter.exportPDF(from: webView, title: documentTitle)
+        }
         .task(id: document.text) {
             await renderMarkdown()
         }
@@ -42,6 +60,7 @@ struct DocumentWebView: NSViewRepresentable {
     let html: String
     let baseURL: URL?
     let zoomLevel: Double
+    let webViewStore: WebViewStore
 
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
@@ -51,6 +70,7 @@ struct DocumentWebView: NSViewRepresentable {
         webView.navigationDelegate = context.coordinator
         webView.allowsMagnification = true
         webView.pageZoom = CGFloat(zoomLevel)
+        webViewStore.webView = webView
         return webView
     }
 

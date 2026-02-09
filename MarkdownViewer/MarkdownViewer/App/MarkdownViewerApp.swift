@@ -4,6 +4,8 @@ import OSLog
 @main
 struct MarkdownViewerApp: App {
     @FocusedValue(\.zoomLevel) var zoomLevel
+    @FocusedValue(\.printAction) var printAction
+    @FocusedValue(\.exportPDFAction) var exportPDFAction
 
     init() {
         Logger.app.info("MarkdownViewer app initializing")
@@ -14,6 +16,22 @@ struct MarkdownViewerApp: App {
             DocumentView(document: file.$document, fileURL: file.fileURL)
         }
         .commands {
+            CommandGroup(replacing: .printItem) {
+                Button("Print\u{2026}") {
+                    printAction?()
+                }
+                .keyboardShortcut("p", modifiers: .command)
+                .disabled(printAction == nil)
+            }
+
+            CommandGroup(after: .importExport) {
+                Button("Export as PDF\u{2026}") {
+                    exportPDFAction?()
+                }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
+                .disabled(exportPDFAction == nil)
+            }
+
             CommandGroup(after: .toolbar) {
                 Button("Zoom In") {
                     guard let zoomLevel else { return }
