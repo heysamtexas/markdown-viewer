@@ -21,7 +21,7 @@ struct MarkdownConverter: DocumentConverter {
 
     private func convertSync(_ content: String) -> String {
         // Create parser with GFM options
-        let options = CMARK_OPT_SMART | CMARK_OPT_UNSAFE
+        let options = CMARK_OPT_SMART | CMARK_OPT_UNSAFE | CMARK_OPT_HARDBREAKS
         guard let parser = cmark_parser_new(options) else {
             return "<p>Failed to create parser</p>"
         }
