@@ -3,11 +3,30 @@ import Foundation
 enum HTMLTemplate {
     // Cache the mermaid script content
     private static let mermaidScript: String = {
-        guard let url = Bundle.main.url(forResource: "mermaid.min", withExtension: "js"),
-              let content = try? String(contentsOf: url, encoding: .utf8) else {
+        // Bundle.main fails when invoked via symlink (e.g. /usr/local/bin/mdview)
+        // Fall back to resolving the executable's real path to find the .app bundle
+        let url = Bundle.main.url(forResource: "mermaid.min", withExtension: "js")
+            ?? resolvedAppBundle?.url(forResource: "mermaid.min", withExtension: "js")
+        guard let url, let content = try? String(contentsOf: url, encoding: .utf8) else {
             return ""
         }
         return content
+    }()
+
+    private static let resolvedAppBundle: Bundle? = {
+        // _NSGetExecutablePath gives the real binary path even through symlinks
+        var buffer = [CChar](repeating: 0, count: Int(PATH_MAX))
+        var size = UInt32(PATH_MAX)
+        guard _NSGetExecutablePath(&buffer, &size) == 0 else { return nil }
+        let realPath = String(cString: buffer)
+        let execURL = URL(fileURLWithPath: realPath).resolvingSymlinksInPath()
+        // .app/Contents/MacOS/Binary → .app
+        let appURL = execURL
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        guard appURL.pathExtension == "app" else { return nil }
+        return Bundle(url: appURL)
     }()
 
     static func wrap(_ bodyContent: String, baseURL: URL?) -> String {

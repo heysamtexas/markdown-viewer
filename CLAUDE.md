@@ -5,12 +5,14 @@ Native macOS markdown viewer using SwiftUI's DocumentGroup architecture.
 ## Build & Test
 
 ```bash
-make build     # Build Release binary
-make test      # Run tests with coverage
-make install   # Build, sign ad-hoc, install to /Applications
-make clean     # Remove build artifacts
-make quicklook # Enable Quick Look extension
-make uninstall # Remove from /Applications
+make build      # Build Release binary
+make test       # Run tests with coverage
+make install    # Build, sign ad-hoc, install to /Applications
+make clean      # Remove build artifacts
+make quicklook  # Enable Quick Look extension
+make uninstall  # Remove from /Applications
+make symlink    # Create /usr/local/bin/mdview (needs sudo)
+make unsymlink  # Remove the symlink
 ```
 
 ## Project Structure
@@ -32,6 +34,7 @@ MarkdownViewer/
 - **Document-based**: Uses `DocumentGroup(viewing:)` - each file opens in its own window
 - **Rendering**: Markdown → cmark-gfm → HTML → WKWebView
 - **Async conversion**: `MarkdownConverter.convert()` runs off main thread
+- **CLI export**: `AppLauncher` routes `export` verb to headless `CLIExporter`, otherwise launches SwiftUI GUI
 
 ## Security
 

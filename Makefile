@@ -9,7 +9,7 @@ INSTALL_DIR  = /Applications
 
 XCODEBUILD   = xcodebuild -project $(PROJECT_DIR)/MarkdownViewer.xcodeproj
 
-.PHONY: build test install uninstall clean quicklook
+.PHONY: build test install uninstall clean quicklook symlink unsymlink
 
 build:
 	$(XCODEBUILD) -scheme $(SCHEME) -configuration $(CONFIG) \
@@ -24,6 +24,7 @@ test:
 
 install: build
 	codesign --force --deep --sign - $(APP)
+	rm -rf $(INSTALL_DIR)/MarkdownViewer.app
 	cp -R $(APP) $(INSTALL_DIR)/
 	xattr -dr com.apple.quarantine $(INSTALL_DIR)/MarkdownViewer.app
 
@@ -37,3 +38,9 @@ clean:
 quicklook:
 	pluginkit -e use -i com.example.MarkdownViewer.QuickLook
 	qlmanage -r
+
+symlink:
+	ln -sf $(INSTALL_DIR)/MarkdownViewer.app/Contents/MacOS/MarkdownViewer /usr/local/bin/mdview
+
+unsymlink:
+	rm -f /usr/local/bin/mdview

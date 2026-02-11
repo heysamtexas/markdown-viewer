@@ -9,6 +9,7 @@ A lightweight, native macOS application for viewing Markdown files with GitHub F
 - **Mermaid Diagrams**: Flowcharts, sequence diagrams, and more (bundled locally, no CDN)
 - **Quick Look Extension**: Preview markdown files in Finder with spacebar
 - **Dark Mode**: Automatic theme switching based on system appearance
+- **CLI PDF Export**: Convert markdown to PDF from the terminal — no GUI needed
 - **Security Hardened**: Content Security Policy, URL scheme validation
 
 ## System Requirements
@@ -22,11 +23,15 @@ A lightweight, native macOS application for viewing Markdown files with GitHub F
 
 ```bash
 git clone <repo-url>
-cd markdown-viewer/MarkdownViewer
-xcodebuild -scheme MarkdownViewer -configuration Release build
+cd markdown-viewer
+make install   # Build, sign, and install to /Applications
 ```
 
-The built app will be in `~/Library/Developer/Xcode/DerivedData/MarkdownViewer-*/Build/Products/Release/`
+Optionally create a `mdview` command-line shortcut:
+
+```bash
+sudo make symlink   # Creates /usr/local/bin/mdview
+```
 
 ### Enable Quick Look
 
@@ -43,9 +48,28 @@ qlmanage -r
 
 ## Usage
 
+### GUI
+
 - **Open files**: File > Open (⌘O), drag-and-drop, or double-click .md files
 - **Quick Look**: Select a .md file in Finder and press Space
 - **Multiple files**: Each file opens in its own window
+- **Print / Export PDF**: ⌘P to print, ⇧⌘E to export as PDF
+
+### CLI: Export to PDF
+
+Convert markdown files to PDF from the terminal, with full Mermaid diagram support:
+
+```bash
+mdview export document.md -o document.pdf
+```
+
+Or use the full app path without the symlink:
+
+```bash
+/Applications/MarkdownViewer.app/Contents/MacOS/MarkdownViewer export input.md -o output.pdf
+```
+
+The CLI runs headless — no window or dock icon appears.
 
 ## Supported File Types
 

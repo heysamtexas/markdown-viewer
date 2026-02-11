@@ -50,14 +50,7 @@ enum PDFExporter {
             await prepareMermaidForPrint(in: webView)
 
             do {
-                let pdfData: Data
-                if #available(macOS 13.3, *) {
-                    let config = WKPDFConfiguration()
-                    config.rect = .null // full page
-                    pdfData = try await webView.pdf(configuration: config)
-                } else {
-                    pdfData = try await createPDFViaePrintOperation(from: webView)
-                }
+                let pdfData = try await generatePDFData(from: webView)
                 try pdfData.write(to: url, options: .atomic)
                 Logger.pdf.info("PDF exported to: \(url.path)")
             } catch {
@@ -70,9 +63,19 @@ enum PDFExporter {
         }
     }
 
+    static func generatePDFData(from webView: WKWebView) async throws -> Data {
+        if #available(macOS 13.3, *) {
+            let config = WKPDFConfiguration()
+            config.rect = .null // full page
+            return try await webView.pdf(configuration: config)
+        } else {
+            return try await createPDFViaePrintOperation(from: webView)
+        }
+    }
+
     // MARK: - Private
 
-    private static func prepareMermaidForPrint(in webView: WKWebView) async {
+    static func prepareMermaidForPrint(in webView: WKWebView) async {
         let js = """
         (async () => {
             const diagrams = document.querySelectorAll('.mermaid[data-mermaid-source]');

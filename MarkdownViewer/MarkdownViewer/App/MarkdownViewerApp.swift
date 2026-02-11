@@ -1,7 +1,6 @@
 import SwiftUI
 import OSLog
 
-@main
 struct MarkdownViewerApp: App {
     @FocusedValue(\.zoomLevel) var zoomLevel
     @FocusedValue(\.printAction) var printAction

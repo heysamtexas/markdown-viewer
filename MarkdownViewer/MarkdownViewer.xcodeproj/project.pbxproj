@@ -18,7 +18,10 @@
 		A100000B243A0001 /* mermaid.min.js in Resources */ = {isa = PBXBuildFile; fileRef = A100001D243A0001 /* mermaid.min.js */; };
 		A100000C243A0001 /* ExportFocusedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001E243A0001 /* ExportFocusedValue.swift */; };
 		A100000D243A0001 /* PDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F243A0001 /* PDFExporter.swift */; };
+		A100000E243A0001 /* AppLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000020243A0002 /* AppLauncher.swift */; };
+		A100000F243A0001 /* CLIExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000021243A0002 /* CLIExporter.swift */; };
 		A10000TB243A0001 /* PDFExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000FB243A0001 /* PDFExporterTests.swift */; };
+		A10000TC243A0001 /* CLIExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000FC243A0001 /* CLIExporterTests.swift */; };
 		A1000070243A0001 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000071243A0001 /* PreviewViewController.swift */; };
 		A1000072243A0001 /* MarkdownQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1000073243A0001 /* MarkdownQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A10000T2243A0001 /* MarkdownConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000F2243A0001 /* MarkdownConverterTests.swift */; };
@@ -73,6 +76,9 @@
 		A100001D243A0001 /* mermaid.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = mermaid.min.js; sourceTree = "<group>"; };
 		A100001E243A0001 /* ExportFocusedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportFocusedValue.swift; sourceTree = "<group>"; };
 		A100001F243A0001 /* PDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExporter.swift; sourceTree = "<group>"; };
+		A1000020243A0002 /* AppLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLauncher.swift; sourceTree = "<group>"; };
+		A1000021243A0002 /* CLIExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIExporter.swift; sourceTree = "<group>"; };
+		A10000FC243A0001 /* CLIExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIExporterTests.swift; sourceTree = "<group>"; };
 		A1000071243A0001 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		A1000073243A0001 /* MarkdownQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MarkdownQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000076243A0001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -158,7 +164,9 @@
 		A1000033243A0001 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				A1000020243A0002 /* AppLauncher.swift */,
 				A1000011243A0001 /* MarkdownViewerApp.swift */,
+				A1000021243A0002 /* CLIExporter.swift */,
 				A1000012243A0001 /* MarkdownDocument.swift */,
 				A100001C243A0001 /* ZoomFocusedValue.swift */,
 				A100001E243A0001 /* ExportFocusedValue.swift */,
@@ -219,6 +227,7 @@
 				A10000F4243A0001 /* HTMLTemplateTests.swift */,
 				A10000FA243A0001 /* MarkdownDocumentTests.swift */,
 				A10000FB243A0001 /* PDFExporterTests.swift */,
+				A10000FC243A0001 /* CLIExporterTests.swift */,
 			);
 			path = MarkdownViewerTests;
 			sourceTree = "<group>";
@@ -346,6 +355,8 @@
 				A100000A243A0001 /* ZoomFocusedValue.swift in Sources */,
 				A100000C243A0001 /* ExportFocusedValue.swift in Sources */,
 				A100000D243A0001 /* PDFExporter.swift in Sources */,
+				A100000E243A0001 /* AppLauncher.swift in Sources */,
+				A100000F243A0001 /* CLIExporter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -366,6 +377,7 @@
 				A10000T4243A0001 /* HTMLTemplateTests.swift in Sources */,
 				A10000TA243A0001 /* MarkdownDocumentTests.swift in Sources */,
 				A10000TB243A0001 /* PDFExporterTests.swift in Sources */,
+				A10000TC243A0001 /* CLIExporterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
