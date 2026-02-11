@@ -100,7 +100,14 @@ enum CLIExporter {
         let markdown = try String(contentsOf: inputURL, encoding: .utf8)
         let converter = MarkdownConverter()
         let html = await converter.convert(markdown)
-        let fullHTML = HTMLTemplate.wrap(html, baseURL: inputURL.deletingLastPathComponent())
+        let inputDir = inputURL.deletingLastPathComponent()
+        let fullHTML = HTMLTemplate.wrap(html, baseURL: inputDir)
+
+        // Temp file must be inside allowingReadAccessTo directory
+        let tempFile = inputDir
+            .appendingPathComponent(".mdview-\(UUID().uuidString).html")
+        try fullHTML.write(to: tempFile, atomically: true, encoding: .utf8)
+        defer { try? FileManager.default.removeItem(at: tempFile) }
 
         // WKWebView needs a window hierarchy for JS/SVG to render properly
         let window = NSWindow(
@@ -119,7 +126,7 @@ enum CLIExporter {
             let delegate = CLINavigationDelegate(continuation: continuation)
             webView.navigationDelegate = delegate
             objc_setAssociatedObject(webView, "cliNavDelegate", delegate, .OBJC_ASSOCIATION_RETAIN)
-            webView.loadHTMLString(fullHTML, baseURL: inputURL.deletingLastPathComponent())
+            webView.loadFileURL(tempFile, allowingReadAccessTo: inputDir)
         }
 
         try await waitForMermaid(in: webView)

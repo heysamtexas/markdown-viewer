@@ -69,7 +69,7 @@ final class HTMLTemplateTests: XCTestCase {
     func testWrap_CSP_allowsLocalImages() {
         let html = HTMLTemplate.wrap("<p>Test</p>", baseURL: nil)
 
-        XCTAssertTrue(html.contains("img-src 'self' data:"))
+        XCTAssertTrue(html.contains("img-src 'self' file: data:"))
     }
 
     // MARK: - Meta Tags

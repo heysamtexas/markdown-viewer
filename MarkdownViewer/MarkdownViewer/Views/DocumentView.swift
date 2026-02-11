@@ -77,7 +77,27 @@ struct DocumentWebView: NSViewRepresentable {
     func updateNSView(_ webView: WKWebView, context: Context) {
         if context.coordinator.lastHTML != html {
             context.coordinator.lastHTML = html
-            webView.loadHTMLString(html, baseURL: baseURL)
+
+            if let baseURL = baseURL {
+                // Clean up previous temp file
+                if let old = context.coordinator.tempFileURL {
+                    try? FileManager.default.removeItem(at: old)
+                    context.coordinator.tempFileURL = nil
+                }
+
+                // Temp file must be inside allowingReadAccessTo directory
+                let tempFile = baseURL
+                    .appendingPathComponent(".mdview-\(UUID().uuidString).html")
+                do {
+                    try html.write(to: tempFile, atomically: true, encoding: .utf8)
+                    context.coordinator.tempFileURL = tempFile
+                    webView.loadFileURL(tempFile, allowingReadAccessTo: baseURL)
+                } catch {
+                    webView.loadHTMLString(html, baseURL: baseURL)
+                }
+            } else {
+                webView.loadHTMLString(html, baseURL: nil)
+            }
         }
         webView.pageZoom = CGFloat(zoomLevel)
     }
@@ -89,6 +109,13 @@ struct DocumentWebView: NSViewRepresentable {
     class Coordinator: NSObject, WKNavigationDelegate {
         private let allowedSchemes: Set<String> = ["http", "https", "mailto"]
         var lastHTML: String?
+        var tempFileURL: URL?
+
+        deinit {
+            if let tempFileURL {
+                try? FileManager.default.removeItem(at: tempFileURL)
+            }
+        }
 
         func webView(
             _ webView: WKWebView,
