@@ -1,0 +1,20 @@
+{
+  "name": "markdown-viewer",
+  "description": "Claude Code plugin for previewing markdown files and exporting to PDF with the native macOS MarkdownViewer app",
+  "owner": {
+    "name": "heysamtexas"
+  },
+  "plugins": [
+    {
+      "name": "mdview",
+      "source": "./plugins/mdview",
+      "description": "Preview markdown files and export to PDF using the native macOS MarkdownViewer app",
+      "version": "1.0.0",
+      "author": {
+        "name": "heysamtexas"
+      },
+      "keywords": ["markdown", "preview", "pdf", "export", "macos"],
+      "category": "productivity"
+    }
+  ]
+}

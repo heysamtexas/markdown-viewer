@@ -22,7 +22,7 @@ A lightweight, native macOS application for viewing Markdown files with GitHub F
 ### From Source
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/heysamtexas/markdown-viewer
 cd markdown-viewer
 make install   # Build, sign, and install to /Applications
 ```
@@ -93,8 +93,10 @@ MarkdownViewer includes a Claude Code plugin that adds a `/mdview` slash command
 ### Install the Plugin
 
 ```bash
-claude plugin add /path/to/markdown-viewer
+/plugin marketplace add heysamtexas/markdown-viewer
 ```
+
+Then install the `mdview` plugin from the marketplace when prompted (or via `/plugin`).
 
 ### Usage in Claude Code
 

@@ -24,7 +24,7 @@ If no arguments are provided, look for markdown files in the current directory a
 MarkdownViewer must be installed at `/Applications/MarkdownViewer.app`. If not found, tell the user:
 ```
 MarkdownViewer is not installed. Install it from:
-  git clone <repo-url> && cd markdown-viewer && make install
+  git clone https://github.com/heysamtexas/markdown-viewer && cd markdown-viewer && make install
 ```
 
 For CLI export, the `mdview` symlink should exist at `/usr/local/bin/mdview`. If not found:
