@@ -86,6 +86,24 @@ The CLI runs headless — no window or dock icon appears.
 | Rendering | WKWebView |
 | Diagrams | Mermaid.js (bundled) |
 
+## Claude Code Plugin
+
+MarkdownViewer includes a Claude Code plugin that adds a `/mdview` slash command for previewing markdown files and exporting them to PDF directly from Claude Code.
+
+### Install the Plugin
+
+```bash
+claude plugin add /path/to/markdown-viewer
+```
+
+### Usage in Claude Code
+
+```
+/mdview README.md                    # Preview in the app
+/mdview export README.md             # Export to PDF
+/mdview export README.md -o out.pdf  # Export to specific path
+```
+
 ## License
 
 MIT

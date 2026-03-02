@@ -1,0 +1,8 @@
+{
+  "name": "markdown-viewer",
+  "description": "Preview markdown files and export to PDF using the native macOS MarkdownViewer app",
+  "version": "1.0.0",
+  "author": {
+    "name": "samtexas"
+  }
+}
